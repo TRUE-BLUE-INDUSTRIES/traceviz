@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>traceviz demo — construction spec agent</title><style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem 1.25rem 4rem; font-family: ui-monospace,
+  SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 14px; line-height: 1.55; background: #0f1115; color: #e6e8ec; }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1 { font-size: 1.35rem; margin: 0 0 .25rem; letter-spacing: -.02em; }
+.sub { color: #9aa1ad; margin: 0 0 1.5rem; font-size: .85rem; }
+.card { border: 1px solid #2a2f3a; border-radius: 10px;
+  background: #161a21; padding: 1rem 1.1rem; margin: 0 0 1.25rem; }
+.card h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em;
+  color: #9aa1ad; margin: 0 0 .85rem; font-weight: 600; }
+.kv { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; }
+.kv div { min-width: 130px; }
+.kv .k { color: #9aa1ad; font-size: .75rem; display: block; }
+.kv .v { font-size: 1rem; }
+.bar { margin: .55rem 0; }
+.bar .lab { display: flex; justify-content: space-between; font-size: .8rem;
+  color: #9aa1ad; margin-bottom: .2rem; }
+.bar .track { height: 7px; border-radius: 4px; background: #242a34; overflow: hidden; }
+.bar .fill { height: 100%; background: #5b9dff; border-radius: 4px; }
+.bar .fill.warn { background: #e0a53a; }
+.bar .fill.over { background: #e05b5b; }
+.step { border-left: 2px solid #2a2f3a; padding: .1rem 0 .9rem 1rem;
+  margin-left: .35rem; position: relative; }
+.step::before { content: ""; position: absolute; left: -5px; top: .45rem;
+  width: 8px; height: 8px; border-radius: 50%; background: #5b9dff; }
+.step .head { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.step .tag { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em;
+  padding: .1rem .45rem; border-radius: 4px; background: #232a36; color: #b8c6e0; }
+.step .idx { color: #6b7484; font-size: .75rem; }
+.step .body { margin-top: .3rem; white-space: pre-wrap; word-break: break-word; }
+.step .muted { color: #9aa1ad; }
+.t-user::before { background: #8a8f9c; }
+.t-retrieval::before { background: #57c98a; }
+.t-tool_call::before { background: #e0a53a; }
+.t-tool_result::before { background: #7ed0c0; }
+.t-assistant::before { background: #5b9dff; }
+.t-usage::before { background: #6b7484; }
+.t-error::before { background: #e05b5b; }
+pre { margin: .3rem 0 0; padding: .55rem .7rem; border-radius: 6px;
+  background: #0d1016; border: 1px solid #242a36; overflow-x: auto;
+  font-size: .8rem; white-space: pre-wrap; word-break: break-word; }
+.span { border: 1px solid #2a2f3a; border-radius: 6px; padding: .5rem .65rem;
+  margin: .35rem 0; background: #12161d; }
+.span .sid { color: #57c98a; font-size: .78rem; }
+.span .src { color: #6b7484; font-size: .72rem; margin-left: .5rem; }
+.cite { display: inline-block; font-size: .72rem; padding: .05rem .4rem;
+  margin: 0 .15rem; border-radius: 4px; background: #1d3a2a;
+  border: 1px solid #2f6b48; color: #8fe0b0; text-decoration: none; }
+.cite.missing { background: #3a1d1d; border-color: #6b2f2f; color: #e8a0a0; }
+.flag { color: #e0a53a; font-size: .8rem; }
+.foot { color: #6b7484; font-size: .75rem; margin-top: 2rem;
+  border-top: 1px solid #2a2f3a; padding-top: 1rem; }
+</style></head><body><div class="wrap"><h1>traceviz demo — construction spec agent</h1><p class="sub">Self-contained tracegate JSONL report · no external assets · secrets redacted</p><div class="card"><h2>Summary</h2><div class="kv"><div><span class="k">Run</span><span class="v">demo-001</span></div><div><span class="k">Agent</span><span class="v">scripted</span></div><div><span class="k">Model</span><span class="v">local-model</span></div><div><span class="k">Steps</span><span class="v">6</span></div><div><span class="k">Tool calls</span><span class="v">1</span></div><div><span class="k">Retrieved spans</span><span class="v">1</span></div></div></div><div class="card"><h2>Budget</h2><div class="bar"><div class="lab"><span>Steps</span><span>6 / 20</span></div><div class="track"><div class="fill " style="width:30.0%"></div></div></div><div class="bar"><div class="lab"><span>Tokens</span><span>150 / 8000</span></div><div class="track"><div class="fill " style="width:1.9%"></div></div></div><div class="bar"><div class="lab"><span>Latency</span><span>800 ms / 30000 ms</span></div><div class="track"><div class="fill " style="width:2.7%"></div></div></div><div class="bar"><div class="lab"><span>Cost</span><span>$0.0020 / $0.5000</span></div><div class="track"><div class="fill " style="width:0.4%"></div></div></div></div><div class="card"><h2>Timeline</h2><div class="step t-user"><div class="head"><span class="idx">#1</span><span class="tag">user</span></div><div class="body">When are submittals due?</div></div><div class="step t-retrieval"><div class="head"><span class="idx">#2</span><span class="tag">retrieval</span></div><div class="body">Retrieved 1 spec chunk</div><div class="span" id="span-spec-01"><span class="sid">spec-01</span><span class="src">Section 01 33 00</span><div class="body">Submittals shall be submitted at least 14 days prior to the start of the work they describe.</div></div></div><div class="step t-tool_call"><div class="head"><span class="idx">#3</span><span class="tag">tool_call</span><span class="muted">search_specs</span></div><pre>{
+  &quot;query&quot;: &quot;submittal deadline&quot;
+}</pre></div><div class="step t-tool_result"><div class="head"><span class="idx">#4</span><span class="tag">tool_result</span><span class="muted">search_specs</span></div><div class="body">Found spec-01</div></div><div class="step t-assistant"><div class="head"><span class="idx">#5</span><span class="tag">assistant</span></div><div class="body">Submittals are due at least 14 days before the work begins.</div><div class="body"><a class="cite" href="#span-spec-01" title="resolves to a retrieved span">spec-01</a></div></div><div class="step t-usage"><div class="head"><span class="idx">#6</span><span class="tag">usage</span></div><div class="body muted">tokens 120+30 · 800 ms · $0.0020</div></div></div><p class="foot">Budget bars describe the trace; pass/fail verdicts come from tracegate. Redaction is pattern-based and not a security boundary — review before publishing. Generated by traceviz.</p></div></body></html>

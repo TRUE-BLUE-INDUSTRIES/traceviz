@@ -1,0 +1,7 @@
+{"type":"meta","run_id":"demo-001","agent":"scripted","model":"local-model"}
+{"type":"user","content":"When are submittals due?"}
+{"type":"retrieval","content":"Retrieved 1 spec chunk","spans":[{"id":"spec-01","source":"Section 01 33 00","text":"Submittals shall be submitted at least 14 days prior to the start of the work they describe."}]}
+{"type":"tool_call","name":"search_specs","arguments":{"query":"submittal deadline"}}
+{"type":"tool_result","name":"search_specs","content":"Found spec-01"}
+{"type":"assistant","content":"Submittals are due at least 14 days before the work begins.","citations":["spec-01"]}
+{"type":"usage","prompt_tokens":120,"completion_tokens":30,"latency_ms":800,"cost_usd":0.002}
